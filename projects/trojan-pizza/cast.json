@@ -1,0 +1,122 @@
+{
+  "otis": {
+    "skin": "#f0c69e",
+    "hair": {
+      "style": "beanie",
+      "color": "#20242c"
+    },
+    "scarf": "#d94626",
+    "outfit": {
+      "torso": {
+        "kind": "varsity",
+        "color": "#1e6e5c",
+        "strip": "#f4ead4",
+        "trim": "#144236"
+      },
+      "sleeves": {
+        "color": "#1e6e5c",
+        "length": 1,
+        "cuff": "#f4ead4"
+      },
+      "legs": {
+        "color": "#2c303a",
+        "length": 1,
+        "shoes": "#1e1a18"
+      }
+    }
+  },
+  "hector": {
+    "skin": "#d69c72",
+    "hair": {
+      "style": "spikyTop",
+      "color": "#2b1c14"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "coat",
+        "color": "#8e2c2a",
+        "trim": "#e6bc58"
+      },
+      "sleeves": {
+        "color": "#8e2c2a",
+        "length": 1,
+        "cuff": "#e6bc58"
+      },
+      "legs": {
+        "color": "#3c2e28",
+        "length": 1,
+        "shoes": "#261a14"
+      }
+    }
+  },
+  "brutus": {
+    "skin": "#e8c098",
+    "hair": {
+      "style": "sidePart",
+      "color": "#c8c6c2"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "coat",
+        "color": "#6e5232",
+        "trim": "#e0c282"
+      },
+      "sleeves": {
+        "color": "#6e5232",
+        "length": 1,
+        "cuff": "#e0c282"
+      },
+      "legs": {
+        "color": "#3a342c",
+        "length": 1,
+        "shoes": "#241c16"
+      }
+    }
+  },
+  "helen": {
+    "skin": "#f2ceb0",
+    "hair": {
+      "style": "ponytail",
+      "color": "#4c2418"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "stripes",
+        "color": "#623688",
+        "color2": "#f2dc98",
+        "bands": 4
+      },
+      "sleeves": {
+        "color": "#623688",
+        "length": 0.8
+      },
+      "legs": {
+        "color": "#2e2440",
+        "length": 1,
+        "shoes": "#221a2a"
+      }
+    }
+  },
+  "sentry": {
+    "skin": "#c88d64",
+    "hair": {
+      "style": "rainHat",
+      "color": "#38424e"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "plain",
+        "color": "#48586c"
+      },
+      "sleeves": {
+        "color": "#48586c",
+        "length": 1
+      },
+      "legs": {
+        "color": "#28303a",
+        "length": 1,
+        "shoes": "#1c1e22"
+      }
+    }
+  }
+}
