@@ -3,6 +3,9 @@ name: Render Blocky 3D Story
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'audio/**'
+      - '.github/workflows/remux-voiced.yml'
   workflow_dispatch:
 
 permissions:

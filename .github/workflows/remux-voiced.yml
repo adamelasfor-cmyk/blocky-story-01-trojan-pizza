@@ -1,0 +1,42 @@
+name: Publish Voiced Release (Fast Audio Remux)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'audio/**'
+      - '.github/workflows/remux-voiced.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  remux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download v1.0 video and mux voiced stereo AAC + MP3
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release download v1.0 -p "trojan-pizza.mp4" -O v1_video.mp4
+          ffmpeg -y -v error \
+            -i v1_video.mp4 \
+            -i audio/trojan-pizza.m4a \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy \
+            -c:a aac -profile:a aac_low -ar 44100 -ac 2 -b:a 192k \
+            -shortest -movflags +faststart \
+            trojan-pizza-voiced.mp4
+          ffmpeg -y -v error -i audio/trojan-pizza.m4a -c:a libmp3lame -b:a 192k -ar 44100 -ac 2 trojan-pizza-voiced.mp3
+          ffmpeg -v error -xerror -i trojan-pizza-voiced.mp4 -f null -
+          gh release delete v1.1 -y --cleanup-tag || true
+          gh release create v1.1 \
+            trojan-pizza-voiced.mp4 \
+            trojan-pizza-voiced.mp3 \
+            --title "v1.1 — Voiced (Kokoro Adam + Viral FX)" \
+            --notes "Voiced video + MP3 audio preview: Kokoro am_adam narrator, multi-character dialogue voices/FX, ballistic lantern clank SFX, auto-ducking stereo mix (-14 LUFS)."
