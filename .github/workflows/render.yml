@@ -64,22 +64,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete v2.0 -y --cleanup-tag || true
-          cat > out/release_notes.md <<'NOTES'
-# Story #01 v2.0 — I Accidentally Delivered Two Pepperoni Pizzas Inside The Trojan Horse
-
-**Fully rebuilt custom 3D visuals matched shot-for-shot to the Kokoro `am_adam` + multi-character viral Shorts voiceover!**
-
-- **Custom 3D Sets:** `troyGate` (massive limestone walls, Trojan stone gate, fluttering crimson banners, burning bronze braziers, animated 22-stud Giant Wooden Trojan Horse) & `horseBelly` (dark timber-ribbed wooden interior packed with 30 Greek soldiers)
-- **Custom 3D Props:** Stacked red HOT PIZZA boxes, open steaming pepperoni pizza, spicy pepperoni slices, glowing `GPS ?` smartphone, Greek bronze helmet, cheesy `"TROY PIZZA / 2x PEPPERONI"` delivery receipt, ballistic gravity-dropped brass lantern (`g=34`) synced to `"CLANK!"`
-- **Audio:** Kokoro `am_adam` narrator + `am_fenrir` guard + `bm_george` distant sentry + `bm_lewis` elderly Brutus + auto-ducking stereo mix (`-14 LUFS`, `44.1 kHz` AAC-LC stereo)
-
-Subscribe to Modifyy x on youtube
-NOTES
           gh release create v2.0 \
             out/trojan-pizza-v2.mp4 \
             out/trojan-pizza-voiced.mp3 \
             out/preview_sheet.jpg \
             projects/trojan-pizza/script.txt \
             --title "v2.0 — Custom 3D Trojan Horse & Pizza Visuals + Synced Voiceover" \
-            --notes-file out/release_notes.md \
+            --notes "Story #01 v2.0 rebuilt shot-by-shot with custom 3D Giant Wooden Trojan Horse, dark oak horse belly, pepperoni pizza boxes & slices, GPS phone, bronze helmet, cheesy delivery receipt, ballistic lantern drop synced to CLANK!, and Kokoro am_adam + multi-character viral Shorts stereo voiceover (-14 LUFS). Subscribe to Modifyy x on youtube" \
             --latest
